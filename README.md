@@ -1,4 +1,4 @@
-Code&Craft - Guilherme Torres, Nicholas Paiva <br>
+Code&Craft - Alison Gabriel, Guilherme Torres, Nicholas Paiva <br>
 apresenta:<br>
 SIO - SISTEMA INTEGRADO DE OCORRÊNCIAS<br>
 
