@@ -1,0 +1,77 @@
+<div class="container py-4">
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+            <a href="/dashboard" class="btn btn-outline-secondary">⬅ Voltar</a>
+            <img src="/css/sio2.png" alt="Logo SIO" class="img-fluid" style="max-height: 55px;">
+        </div>
+        <div class="text-muted fw-semibold">
+            SIO - Tipos de Ocorrência
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white fw-bold">
+            🏷️ Cadastrar Novo Tipo de Ocorrência
+        </div>
+        <div class="card-body">
+            <form action="/tipos-ocorrencia/novo" method="POST">
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-6">
+                        <label for="titulo" class="form-label fw-semibold">Título</label>
+                        <input type="text" id="titulo" name="titulo" class="form-control" placeholder="Ex: Indisciplina em sala" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="gravidade" class="form-label fw-semibold">Gravidade</label>
+                        <select id="gravidade" name="gravidade" class="form-select" required>
+                            <option value="Leve">Leve</option>
+                            <option value="Média">Média</option>
+                            <option value="Grave">Grave</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success">Salvar Tipo</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">
+            📋 Tipos de Ocorrência Cadastrados
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Título</th>
+                            <th>Gravidade</th>
+                            <th class="text-center" style="width: 170px;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each tipos}}
+                        <tr>
+                            <td>{{this.id}}</td>
+                            <td><strong>{{this.titulo}}</strong></td>
+                            <td><span class="badge bg-warning text-dark">{{this.gravidade}}</span></td>
+                            <td class="text-center">
+                                <a href="/tipos-ocorrencia/editar/{{this.id}}" class="btn btn-sm btn-warning">Editar</a>
+                                <form action="/tipos-ocorrencia/deletar/{{this.id}}" method="POST" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Deseja excluir este tipo?')">Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {{else}}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-4">Nenhum tipo de ocorrência cadastrado.</td>
+                        </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

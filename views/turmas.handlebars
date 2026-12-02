@@ -1,0 +1,80 @@
+<div class="container py-4">
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+            <a href="/dashboard" class="btn btn-outline-secondary">⬅ Voltar</a>
+            <img src="/css/sio2.png" alt="Logo SIO" class="img-fluid" style="max-height: 55px;">
+        </div>
+        <div class="text-muted fw-semibold">
+            SIO - Gerenciamento de Turmas
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white fw-bold">
+            🏫 Cadastrar Nova Turma
+        </div>
+        <div class="card-body">
+            <form action="/turmas/novo" method="POST">
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-6">
+                        <label for="nome" class="form-label fw-semibold">Nome da Turma</label>
+                        <input type="text" id="nome" name="nome" class="form-control" placeholder="Ex: 2º Ano A" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="turno" class="form-label fw-semibold">Turno</label>
+                        <select id="turno" name="turno" class="form-select" required>
+                            <option value="Manhã">Manhã</option>
+                            <option value="Tarde">Tarde</option>
+                            <option value="Noite">Noite</option>
+                            <option value="Integral">Integral</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success">Salvar Turma</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">
+            📋 Turmas Cadastradas
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Turno</th>
+                            <th>Qtd. Alunos (1-N)</th>
+                            <th class="text-center" style="width: 170px;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each turmas}}
+                        <tr>
+                            <td>{{this.id}}</td>
+                            <td><strong>{{this.nome}}</strong></td>
+                            <td><span class="badge bg-info text-dark">{{this.turno}}</span></td>
+                            <td>{{this.Alunos.length}}</td>
+                            <td class="text-center">
+                                <a href="/turmas/editar/{{this.id}}" class="btn btn-sm btn-warning">Editar</a>
+                                <form action="/turmas/deletar/{{this.id}}" method="POST" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Deseja excluir esta turma?')">Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {{else}}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">Nenhuma turma cadastrada.</td>
+                        </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,70 @@
+<div class="container py-4">
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+            <a href="/alunos" class="btn btn-outline-secondary">⬅ Voltar</a>
+            <img src="/css/sio2.png" alt="Logo SIO" class="img-fluid" style="max-height: 55px;">
+        </div>
+        <div class="text-muted fw-semibold">
+            SIO - Gerenciamento de Alunos
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">
+            ✏️ Editar Aluno: {{aluno.nome}}
+        </div>
+        <div class="card-body">
+            <form action="/alunos/editar/{{aluno.id}}" method="POST">
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-4">
+                        <label for="nome" class="form-label fw-semibold">Nome do Aluno</label>
+                        <input type="text" id="nome" name="nome" class="form-control" value="{{aluno.nome}}" required>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label for="matricula" class="form-label fw-semibold">Matrícula</label>
+                        <input type="text" id="matricula" name="matricula" class="form-control" value="{{aluno.matricula}}" required>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label for="turma_id" class="form-label fw-semibold">Turma (1-N)</label>
+                        <select id="turma_id" name="turma_id" class="form-select">
+                            <option value="">Sem turma definida</option>
+                            {{#each turmas}}
+                            <option value="{{this.id}}">{{this.nome}} ({{this.turno}})</option>
+                            {{/each}}
+                        </select>
+                        <div class="form-text">ID da turma atual: <strong>{{aluno.turma_id}}</strong></div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold d-block">Responsáveis Vinculados (N-N)</label>
+                    <div class="d-flex flex-wrap gap-3 border rounded p-3 bg-light">
+                        {{#each responsaveis}}
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="responsavel_ids" value="{{this.id}}" id="resp_edit_{{this.id}}">
+                            <label class="form-check-label" for="resp_edit_{{this.id}}">
+                                {{this.nome}} ({{this.telefone}})
+                            </label>
+                        </div>
+                        {{/each}}
+                    </div>
+                    <div class="form-text">
+                        Responsáveis atuais:
+                        {{#each aluno.responsaveis}}
+                        <strong>{{this.nome}}</strong>
+                        {{else}}
+                        nenhum
+                        {{/each}}
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">💾 Salvar Alterações</button>
+                    <a href="/alunos" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>

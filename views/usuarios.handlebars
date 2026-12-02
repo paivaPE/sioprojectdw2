@@ -1,0 +1,119 @@
+<div class="container py-4">
+
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+            <a href="/dashboard" class="btn btn-outline-secondary" aria-label="Voltar para o Dashboard">⬅ Voltar</a>
+            <img src="/css/sio2.png" alt="Logo SIO" class="img-fluid" style="max-height: 55px;">
+        </div>
+        <div class="text-muted fw-semibold">
+            SIO - Gerenciamento de Usuários
+        </div>
+    </div>
+
+  
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white fw-bold">
+            👤 Cadastrar Novo Usuário
+        </div>
+
+        <div class="card-body">
+            <form action="/usuarios/novo" method="POST">
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-4">
+                        <label for="nome" class="form-label fw-semibold">Nome Completo</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            class="form-control"
+                            placeholder="Ex: Nicholas Paiva"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="tipo" class="form-label fw-semibold">Tipo de Perfil</label>
+                        <select id="tipo" name="tipo" class="form-select" required>
+                            <option value="professor">Professor</option>
+                            <option value="responsavel">Responsável (Pai/Mãe)</option>
+                            <option value="estudante">Estudante</option>
+                            <option value="admin">Administração</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="matricula" class="form-label fw-semibold">Matrícula / Código de acesso</label>
+                        <input
+                            type="text"
+                            id="matricula"
+                            name="matricula"
+                            class="form-control"
+                            placeholder="Ex: 2026XYZ"
+                        >
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Salvar Usuário
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">
+            📋 Usuários Cadastrados no Sistema
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Tipo/Perfil</th>
+                            <th>Matrícula</th>
+                            <th class="text-center" style="width: 170px;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each usuarios}}
+                        <tr>
+                            <td>{{this.id}}</td>
+                            <td><strong>{{this.nome}}</strong></td>
+                            <td>
+                                <span class="badge bg-secondary">{{this.tipo}}</span>
+                            </td>
+                            <td>{{this.matricula}}</td>
+                            <td class="text-center">
+                                <a href="/usuarios/editar/{{this.id}}" class="btn btn-sm btn-warning">
+                                    Editar
+                                </a>
+                                <form action="/usuarios/deletar/{{this.id}}" method="POST" class="d-inline">
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Deseja remover este usuário?')"
+                                    >
+                                        Excluir
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {{else}}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">
+                                Nenhum usuário cadastrado.
+                            </td>
+                        </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,79 @@
+<div class="container py-4">
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+            <a href="/medidas" class="btn btn-outline-secondary" aria-label="Voltar para Medidas">⬅ Voltar</a>
+            <img src="/css/sio2.png" alt="Logo SIO" class="img-fluid" style="max-height: 55px;">
+        </div>
+        <div class="text-muted fw-semibold">
+            Bem-vindo ao SIO - Sistema Integrado de Ocorrências
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">
+            ✏️ EDITAR MEDIDA DISCIPLINAR
+        </div>
+
+        <div class="card-body">
+            <form action="/medidas/atualizar/{{medida.id}}" method="POST">
+
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-4">
+                        <label for="nome" class="form-label fw-semibold">Nome</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            class="form-control"
+                            value="{{medida.nome}}"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="duracao" class="form-label fw-semibold">Duração</label>
+                        <input
+                            type="text"
+                            id="duracao"
+                            name="duracao"
+                            class="form-control"
+                            value="{{medida.duracao}}"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="ativo" class="form-label fw-semibold">Status</label>
+                        <select id="ativo" name="ativo" class="form-select">
+                            <option value="Ativa" {{#if medida.ativo}}selected{{/if}}>Ativa</option>
+                            <option value="Inativa">Inativa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="descricao" class="form-label fw-semibold">Descrição</label>
+                    <textarea
+                        id="descricao"
+                        name="descricao"
+                        class="form-control"
+                        rows="4"
+                        required
+                    >{{medida.descricao}}</textarea>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-success">
+                        💾 Salvar Alterações
+                    </button>
+                    <a href="/medidas" class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,43 @@
+<div class="container py-4">
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+            <a href="/turmas" class="btn btn-outline-secondary">⬅ Voltar</a>
+            <img src="/css/sio2.png" alt="Logo SIO" class="img-fluid" style="max-height: 55px;">
+        </div>
+        <div class="text-muted fw-semibold">
+            SIO - Gerenciamento de Turmas
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">
+            ✏️ Editar Turma: {{turma.nome}}
+        </div>
+        <div class="card-body">
+            <form action="/turmas/editar/{{turma.id}}" method="POST">
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-6">
+                        <label for="nome" class="form-label fw-semibold">Nome da Turma</label>
+                        <input type="text" id="nome" name="nome" class="form-control" value="{{turma.nome}}" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="turno" class="form-label fw-semibold">Turno</label>
+                        <select id="turno" name="turno" class="form-select" required>
+                            <option value="Manhã">Manhã</option>
+                            <option value="Tarde">Tarde</option>
+                            <option value="Noite">Noite</option>
+                            <option value="Integral">Integral</option>
+                        </select>
+                        <div class="form-text">Turno atual: <strong>{{turma.turno}}</strong></div>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">💾 Salvar Alterações</button>
+                    <a href="/turmas" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>

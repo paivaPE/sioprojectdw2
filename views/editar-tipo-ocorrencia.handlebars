@@ -1,0 +1,42 @@
+<div class="container py-4">
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+            <a href="/tipos-ocorrencia" class="btn btn-outline-secondary">⬅ Voltar</a>
+            <img src="/css/sio2.png" alt="Logo SIO" class="img-fluid" style="max-height: 55px;">
+        </div>
+        <div class="text-muted fw-semibold">
+            SIO - Tipos de Ocorrência
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">
+            ✏️ Editar Tipo de Ocorrência: {{tipo.titulo}}
+        </div>
+        <div class="card-body">
+            <form action="/tipos-ocorrencia/editar/{{tipo.id}}" method="POST">
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-6">
+                        <label for="titulo" class="form-label fw-semibold">Título</label>
+                        <input type="text" id="titulo" name="titulo" class="form-control" value="{{tipo.titulo}}" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="gravidade" class="form-label fw-semibold">Gravidade</label>
+                        <select id="gravidade" name="gravidade" class="form-select" required>
+                            <option value="Leve">Leve</option>
+                            <option value="Média">Média</option>
+                            <option value="Grave">Grave</option>
+                        </select>
+                        <div class="form-text">Gravidade atual: <strong>{{tipo.gravidade}}</strong></div>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">💾 Salvar Alterações</button>
+                    <a href="/tipos-ocorrencia" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>

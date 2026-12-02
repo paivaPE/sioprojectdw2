@@ -1,0 +1,89 @@
+<div class="container py-4">
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+            <a href="/dashboard" class="btn btn-outline-secondary">⬅ Voltar</a>
+            <img src="/css/sio2.png" alt="Logo SIO" class="img-fluid" style="max-height: 55px;">
+        </div>
+        <div class="text-muted fw-semibold">
+            Bem-vindo ao SIO - Sistema Integrado de Ocorrências
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white fw-bold">
+            📄 Cadastrar Nova Medida Disciplinar
+        </div>
+        <div class="card-body">
+            <form action="/medidas/salvar" method="POST">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Nome</label>
+                        <input type="text" name="nome" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Duração</label>
+                        <input type="text" name="duracao" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Descrição</label>
+                        <textarea name="descricao" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Status</label>
+                        <select name="ativo" class="form-select">
+                            <option value="Ativa">Ativa</option>
+                            <option value="Inativa">Inativa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Salvar Medida
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Card 2: Tabela de Listagem -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">
+            📋 Medidas Disciplinares Cadastradas
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Nome</th>
+                            <th>Descrição</th>
+                            <th>Duração</th>
+                            <th>Status</th>
+                            <th style="width: 160px;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each medidas}}
+                        <tr>
+                            <td>{{nome}}</td>
+                            <td>{{descricao}}</td>
+                            <td>{{duracao}}</td>
+                            <td>{{ativo}}</td>
+                            <td>
+                                <a href="/medidas/editar/{{id}}" class="btn btn-sm btn-warning">Editar</a>
+                                <form action="/medidas/excluir/{{id}}" method="POST" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

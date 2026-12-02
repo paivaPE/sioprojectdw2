@@ -1,0 +1,111 @@
+<div class="container py-4">
+
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+            <a href="/ocorrencias" class="btn btn-outline-secondary" aria-label="Voltar para Ocorrências">⬅ Voltar</a>
+            <img src="/css/sio2.png" alt="Logo SIO" class="img-fluid" style="max-height: 55px;">
+        </div>
+        <div class="text-muted fw-semibold">
+            Bem-vindo ao SIO - Sistema Integrado de Ocorrências
+        </div>
+    </div>
+
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">
+            ✏️ EDITAR OCORRÊNCIA
+        </div>
+
+        <div class="card-body">
+            <form action="/ocorrencias/atualizar/{{ocorrencia.id}}" method="POST">
+
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-4">
+                        <label for="aluno" class="form-label fw-semibold">Nome do Aluno</label>
+                        <input
+                            type="text"
+                            id="aluno"
+                            name="aluno"
+                            class="form-control"
+                            value="{{ocorrencia.aluno}}"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="turma" class="form-label fw-semibold">Turma</label>
+                        <input
+                            type="text"
+                            id="turma"
+                            name="turma"
+                            class="form-control"
+                            value="{{ocorrencia.turma}}"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="data_ocorrencia" class="form-label fw-semibold">Data</label>
+                        <input
+                            type="date"
+                            id="data_ocorrencia"
+                            name="data_ocorrencia"
+                            class="form-control"
+                            value="{{ocorrencia.data_ocorrencia}}"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-6">
+                        <label for="nivel" class="form-label fw-semibold">Nível</label>
+                        <input
+                            type="text"
+                            id="nivel"
+                            name="nivel"
+                            class="form-control"
+                            value="{{ocorrencia.nivel}}"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="tipo_infracao" class="form-label fw-semibold">Tipo da Ocorrência</label>
+                        <input
+                            type="text"
+                            id="tipo_infracao"
+                            name="tipo_infracao"
+                            class="form-control"
+                            value="{{ocorrencia.tipo_infracao}}"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="descricao" class="form-label fw-semibold">Descrição</label>
+                    <textarea
+                        id="descricao"
+                        name="descricao"
+                        class="form-control"
+                        rows="6"
+                        required
+                    >{{ocorrencia.descricao}}</textarea>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-success">
+                        💾 Salvar Alterações
+                    </button>
+                    <a href="/ocorrencias" class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,101 @@
+<div class="container py-4">
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+            <a href="/" class="btn btn-outline-secondary">⬅ Voltar</a>
+            <img src="/css/sio2.png" alt="Logo SIO" class="img-fluid" style="max-height: 55px;">
+        </div>
+        <div class="text-muted fw-semibold">
+            Bem-vindo ao SIO - Sistema Integrado de Ocorrências
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+            <div class="card border-primary shadow-sm h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="fs-1">👤</div>
+                    <div>
+                        <div class="text-muted small text-uppercase fw-bold">Total de Alunos</div>
+                        <div class="fs-2 fw-bold text-primary">{{totalAlunos}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="card border-warning shadow-sm h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="fs-1">🔔</div>
+                    <div>
+                        <div class="text-muted small text-uppercase fw-bold">Total de Ocorrências</div>
+                        <div class="fs-2 fw-bold text-warning">{{totalOcorrencias}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <a href="/medidas" class="card bg-primary text-white text-decoration-none shadow-sm h-100">
+                <div class="card-body d-flex align-items-center justify-content-center gap-3">
+                    <div class="fs-1">📄</div>
+                    <div class="fw-bold text-uppercase fs-6">
+                        Medidas<br>Disciplinares
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <h5 class="mb-3 text-secondary">Ações e Módulos do Sistema</h5>
+    <div class="row g-3">
+        <div class="col-6 col-md-4 col-lg-3">
+            <a href="/ocorrencias/nova" class="btn btn-success w-100 py-3 fw-semibold shadow-sm">
+                Criar Ocorrência
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <a href="/ocorrencias" class="btn btn-primary w-100 py-3 fw-semibold shadow-sm">
+                Ocorrências Registradas
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <a href="/usuarios" class="btn btn-outline-dark w-100 py-3 fw-semibold shadow-sm">
+                Gerenciar Usuários
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <a href="/alunos" class="btn btn-outline-primary w-100 py-3 fw-semibold shadow-sm">
+                Lista de Alunos
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <a href="/turmas" class="btn btn-outline-primary w-100 py-3 fw-semibold shadow-sm">
+                Gerenciar Turmas
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <a href="/responsaveis" class="btn btn-outline-primary w-100 py-3 fw-semibold shadow-sm">
+                Responsáveis
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <a href="/tipos-ocorrencia" class="btn btn-outline-primary w-100 py-3 fw-semibold shadow-sm">
+                Tipos de Ocorrência
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <a href="/painel-pais" class="btn btn-outline-secondary w-100 py-3 fw-semibold shadow-sm">
+                Minhas Ocorrências
+            </a>
+        </div>
+    </div>
+
+</div>

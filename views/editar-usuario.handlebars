@@ -1,0 +1,74 @@
+<div class="container py-4">
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+            <a href="/usuarios" class="btn btn-outline-secondary" aria-label="Voltar para Usuários">⬅ Voltar</a>
+            <img src="/css/sio2.png" alt="Logo SIO" class="img-fluid" style="max-height: 55px;">
+        </div>
+        <div class="text-muted fw-semibold">
+            SIO - Gerenciamento de Usuários 
+        </div>
+    </div>
+
+  
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">
+            ✏️ Editar Usuário: {{usuario.nome}}
+        </div>
+
+        <div class="card-body">
+            <form action="/usuarios/editar/{{usuario.id}}" method="POST">
+
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-6">
+                        <label for="nome" class="form-label fw-semibold">Nome Completo</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            class="form-control"
+                            value="{{usuario.nome}}"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="tipo" class="form-label fw-semibold">Tipo de Perfil</label>
+                        <select id="tipo" name="tipo" class="form-select" required>
+                            <option value="estudante">Estudante</option>
+                            <option value="professor">Professor</option>
+                            <option value="responsavel">Responsável</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                        <div class="form-text">
+                            Perfil atual salvo no banco: <strong>{{usuario.tipo}}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="matricula" class="form-label fw-semibold">Matrícula / Código de acesso</label>
+                    <input
+                        type="text"
+                        id="matricula"
+                        name="matricula"
+                        class="form-control"
+                        value="{{usuario.matricula}}"
+                        required
+                    >
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-success">
+                        💾 Salvar Alterações
+                    </button>
+                    <a href="/usuarios" class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>      

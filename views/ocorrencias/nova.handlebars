@@ -1,0 +1,115 @@
+<div class="container py-4">
+
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+            <a href="/dashboard" class="btn btn-outline-secondary" aria-label="Voltar para o Dashboard">⬅ Voltar</a>
+            <img src="/css/sio2.png" alt="Logo SIO - Sistema Integrado de Ocorrências" class="img-fluid" style="max-height: 55px;">
+        </div>
+        <div class="text-muted fw-semibold">
+            Bem-vindo ao SIO - Sistema Integrado de Ocorrências
+        </div>
+    </div>
+
+   
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">
+            ➕ CRIAR OCORRÊNCIA
+        </div>
+
+        <div class="card-body">
+            <form action="/ocorrencias/salvar" method="POST">
+
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-4">
+                        <label for="aluno" class="form-label fw-semibold">Nome do Aluno</label>
+                        <input
+                            type="text"
+                            id="aluno"
+                            name="aluno"
+                            class="form-control"
+                            required
+                            placeholder="Digite o nome do aluno"
+                        >
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="turma" class="form-label fw-semibold">Turma</label>
+                        <select id="turma" name="turma" class="form-select" required>
+                            <option value="">Selecione a turma...</option>
+                            <option value="1A">1º Ano A</option>
+                            <option value="1B">1º Ano B</option>
+                            <option value="2A">2º Ano A</option>
+                            <option value="2B">2º Ano B</option>
+                            <option value="3A">3º Ano A</option>
+                            <option value="3B">3º Ano B</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="data_ocorrencia" class="form-label fw-semibold">Data da Ocorrência</label>
+                        <input
+                            type="date"
+                            id="data_ocorrencia"
+                            name="data_ocorrencia"
+                            class="form-control"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <fieldset>
+                            <legend class="col-form-label fw-semibold pt-0 mb-2">Nível da Ocorrência</legend>
+                            <div class="d-flex flex-wrap gap-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="nivel" id="nivelLeve" value="Leve" required>
+                                    <label class="form-check-label" for="nivelLeve">🟢 Leve</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="nivel" id="nivelMedio" value="Médio">
+                                    <label class="form-check-label" for="nivelMedio">🟠 Médio</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="nivel" id="nivelGrave" value="Grave">
+                                    <label class="form-check-label" for="nivelGrave">🔴 Grave</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="tipo_infracao" class="form-label fw-semibold">Tipo de Infração</label>
+                        <select id="tipo_infracao" name="tipo_infracao" class="form-select" required>
+                            <option value="">Selecione o tipo...</option>
+                            <option value="Bullying">Bullying</option>
+                            <option value="Acidente">Acidente</option>
+                            <option value="Mal-Estar">Mal-Estar</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="descricao" class="form-label fw-semibold">Descrição dos Fatos</label>
+                    <textarea
+                        id="descricao"
+                        name="descricao"
+                        rows="5"
+                        class="form-control"
+                        required
+                        placeholder="Descreva detalhadamente a ocorrência..."
+                    ></textarea>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-success">Enviar Ocorrência</button>
+                    <button type="button" class="btn btn-outline-secondary">Salvar Rascunho</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>
